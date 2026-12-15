@@ -1,0 +1,782 @@
+{
+  "platform": "eventbrite",
+  "operationCount": 10,
+  "operationIds": [
+    "eventbrite-collection",
+    "eventbrite-event",
+    "eventbrite-locations",
+    "eventbrite-organizer",
+    "eventbrite-organizer-events",
+    "eventbrite-organizers",
+    "eventbrite-point-of-interest",
+    "eventbrite-points-of-interest",
+    "eventbrite-search",
+    "eventbrite-things-to-do"
+  ],
+  "methods": {
+    "collection": "eventbrite-collection",
+    "event": "eventbrite-event",
+    "locations": "eventbrite-locations",
+    "organizer": "eventbrite-organizer",
+    "organizer_events": "eventbrite-organizer-events",
+    "organizers": "eventbrite-organizers",
+    "point_of_interest": "eventbrite-point-of-interest",
+    "points_of_interest": "eventbrite-points-of-interest",
+    "search": "eventbrite-search",
+    "things_to_do": "eventbrite-things-to-do"
+  },
+  "operations": {
+    "eventbrite-collection": {
+      "id": "eventbrite-collection",
+      "method": "GET",
+      "path": "/eventbrite/collection",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "collection",
+          "in": "query",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Collection page URL, {slug}-{id} segment or numeric collection id",
+          "in": "query",
+          "name": "collection",
+          "required": true,
+          "type": "string",
+          "x-example": "4885058"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "eventbrite-event": {
+      "id": "eventbrite-event",
+      "method": "GET",
+      "path": "/eventbrite/event",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "event_id",
+          "in": "query",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Numeric event id",
+          "in": "query",
+          "name": "event_id",
+          "required": true,
+          "type": "string",
+          "x-example": "1999180911924"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "eventbrite-locations": {
+      "id": "eventbrite-locations",
+      "method": "GET",
+      "path": "/eventbrite/locations",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "q",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "area",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "category",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "business",
+            "science-and-tech",
+            "music",
+            "film-and-media",
+            "arts",
+            "fashion",
+            "health",
+            "sports-and-fitness",
+            "travel-and-outdoor",
+            "food-and-drink",
+            "charity-and-causes",
+            "government",
+            "community",
+            "spirituality",
+            "family-and-education",
+            "holiday",
+            "home-and-lifestyle",
+            "auto-boat-and-air",
+            "hobbies",
+            "school-activities",
+            "other",
+            "nightlife",
+            "comedy",
+            "sports",
+            "seasonal",
+            "science",
+            "tech",
+            "charity",
+            "politics",
+            "religion"
+          ]
+        },
+        {
+          "name": "page",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "page_size",
+          "in": "query",
+          "type": "integer"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Slug text filter, case-insensitive (spaces match hyphens)",
+          "in": "query",
+          "name": "q",
+          "type": "string",
+          "x-example": "new-york"
+        },
+        {
+          "description": "Area: the part of the slug before --, such as ny, ca, united-kingdom",
+          "in": "query",
+          "name": "area",
+          "type": "string",
+          "x-example": "ny"
+        },
+        {
+          "description": "Only locations with a browse page for this category",
+          "enum": [
+            "business",
+            "science-and-tech",
+            "music",
+            "film-and-media",
+            "arts",
+            "fashion",
+            "health",
+            "sports-and-fitness",
+            "travel-and-outdoor",
+            "food-and-drink",
+            "charity-and-causes",
+            "government",
+            "community",
+            "spirituality",
+            "family-and-education",
+            "holiday",
+            "home-and-lifestyle",
+            "auto-boat-and-air",
+            "hobbies",
+            "school-activities",
+            "other",
+            "nightlife",
+            "comedy",
+            "sports",
+            "seasonal",
+            "science",
+            "tech",
+            "charity",
+            "politics",
+            "religion"
+          ],
+          "in": "query",
+          "name": "category",
+          "type": "string"
+        },
+        {
+          "default": 1,
+          "description": "Page, 1-based",
+          "in": "query",
+          "minimum": 1,
+          "name": "page",
+          "type": "integer"
+        },
+        {
+          "default": 100,
+          "description": "Locations per page",
+          "in": "query",
+          "maximum": 500,
+          "minimum": 1,
+          "name": "page_size",
+          "type": "integer"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "eventbrite-organizer": {
+      "id": "eventbrite-organizer",
+      "method": "GET",
+      "path": "/eventbrite/organizer",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "organizer",
+          "in": "query",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Organizer profile URL, {slug}-{id} segment or numeric organizer id",
+          "in": "query",
+          "name": "organizer",
+          "required": true,
+          "type": "string",
+          "x-example": "6154752783"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "eventbrite-organizer-events": {
+      "id": "eventbrite-organizer-events",
+      "method": "GET",
+      "path": "/eventbrite/organizer-events",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "organizer",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "scope",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "upcoming",
+            "past",
+            "calendar"
+          ]
+        },
+        {
+          "name": "month",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "year",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "page",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "page_size",
+          "in": "query",
+          "type": "integer"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Organizer profile URL, {slug}-{id} segment or numeric organizer id",
+          "in": "query",
+          "name": "organizer",
+          "required": true,
+          "type": "string",
+          "x-example": "13918197129"
+        },
+        {
+          "default": "upcoming",
+          "description": "Which events to list",
+          "enum": [
+            "upcoming",
+            "past",
+            "calendar"
+          ],
+          "in": "query",
+          "name": "scope",
+          "type": "string"
+        },
+        {
+          "description": "Month 1 to 12; required with scope calendar",
+          "in": "query",
+          "maximum": 12,
+          "minimum": 1,
+          "name": "month",
+          "type": "integer",
+          "x-example": 12
+        },
+        {
+          "description": "Year 2000 to 2100; required with scope calendar",
+          "in": "query",
+          "maximum": 2100,
+          "minimum": 2000,
+          "name": "year",
+          "type": "integer",
+          "x-example": 2026
+        },
+        {
+          "default": 1,
+          "description": "Page, 1-based",
+          "in": "query",
+          "maximum": 1000,
+          "minimum": 1,
+          "name": "page",
+          "type": "integer"
+        },
+        {
+          "default": 12,
+          "description": "Events per page",
+          "in": "query",
+          "maximum": 50,
+          "minimum": 1,
+          "name": "page_size",
+          "type": "integer"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "eventbrite-organizers": {
+      "id": "eventbrite-organizers",
+      "method": "GET",
+      "path": "/eventbrite/organizers",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "shard",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "q",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "page",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "page_size",
+          "in": "query",
+          "type": "integer"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Shard number to list; omit to list the shards",
+          "in": "query",
+          "maximum": 999,
+          "minimum": 0,
+          "name": "shard",
+          "type": "integer",
+          "x-example": 1
+        },
+        {
+          "description": "Slug text filter, case-insensitive; only with shard",
+          "in": "query",
+          "name": "q",
+          "type": "string",
+          "x-example": "coffee"
+        },
+        {
+          "default": 1,
+          "description": "Page, 1-based; only with shard",
+          "in": "query",
+          "minimum": 1,
+          "name": "page",
+          "type": "integer"
+        },
+        {
+          "default": 100,
+          "description": "Organizers per page; only with shard",
+          "in": "query",
+          "maximum": 500,
+          "minimum": 1,
+          "name": "page_size",
+          "type": "integer"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "eventbrite-point-of-interest": {
+      "id": "eventbrite-point-of-interest",
+      "method": "GET",
+      "path": "/eventbrite/point-of-interest",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "poi",
+          "in": "query",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Point of interest page URL or {location}/{slug}--{id} path",
+          "in": "query",
+          "name": "poi",
+          "required": true,
+          "type": "string",
+          "x-example": "united-kingdom--derbyshire/peak-district-national-park--wabZA"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "eventbrite-points-of-interest": {
+      "id": "eventbrite-points-of-interest",
+      "method": "GET",
+      "path": "/eventbrite/points-of-interest",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "q",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "location",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "page",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "page_size",
+          "in": "query",
+          "type": "integer"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Slug text filter, case-insensitive (spaces match hyphens)",
+          "in": "query",
+          "name": "q",
+          "type": "string",
+          "x-example": "national-park"
+        },
+        {
+          "description": "Exact location slug",
+          "in": "query",
+          "name": "location",
+          "type": "string",
+          "x-example": "united-kingdom--derbyshire"
+        },
+        {
+          "default": 1,
+          "description": "Page, 1-based",
+          "in": "query",
+          "minimum": 1,
+          "name": "page",
+          "type": "integer"
+        },
+        {
+          "default": 100,
+          "description": "Places per page",
+          "in": "query",
+          "maximum": 500,
+          "minimum": 1,
+          "name": "page_size",
+          "type": "integer"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "eventbrite-search": {
+      "id": "eventbrite-search",
+      "method": "GET",
+      "path": "/eventbrite/search",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "location",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "category",
+          "in": "query",
+          "type": "string",
+          "required": true,
+          "enum": [
+            "business",
+            "science-and-tech",
+            "music",
+            "film-and-media",
+            "arts",
+            "fashion",
+            "health",
+            "sports-and-fitness",
+            "travel-and-outdoor",
+            "food-and-drink",
+            "charity-and-causes",
+            "government",
+            "community",
+            "spirituality",
+            "family-and-education",
+            "holiday",
+            "home-and-lifestyle",
+            "auto-boat-and-air",
+            "hobbies",
+            "school-activities",
+            "other",
+            "nightlife",
+            "comedy",
+            "sports",
+            "seasonal",
+            "science",
+            "tech",
+            "charity",
+            "politics",
+            "religion"
+          ]
+        },
+        {
+          "name": "page",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "date",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "today",
+            "tomorrow",
+            "this_weekend",
+            "this_week",
+            "next_week",
+            "this_month",
+            "next_month"
+          ]
+        },
+        {
+          "name": "start_date",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "end_date",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "locale",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "fr_BE",
+            "fr_CA",
+            "fr_CH"
+          ]
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Eventbrite location slug; list the valid slugs with eventbrite-locations",
+          "in": "query",
+          "name": "location",
+          "required": true,
+          "type": "string",
+          "x-example": "ny--new-york"
+        },
+        {
+          "description": "Browse category",
+          "enum": [
+            "business",
+            "science-and-tech",
+            "music",
+            "film-and-media",
+            "arts",
+            "fashion",
+            "health",
+            "sports-and-fitness",
+            "travel-and-outdoor",
+            "food-and-drink",
+            "charity-and-causes",
+            "government",
+            "community",
+            "spirituality",
+            "family-and-education",
+            "holiday",
+            "home-and-lifestyle",
+            "auto-boat-and-air",
+            "hobbies",
+            "school-activities",
+            "other",
+            "nightlife",
+            "comedy",
+            "sports",
+            "seasonal",
+            "science",
+            "tech",
+            "charity",
+            "politics",
+            "religion"
+          ],
+          "in": "query",
+          "name": "category",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "default": 1,
+          "description": "Page, 1-based",
+          "in": "query",
+          "maximum": 50,
+          "minimum": 1,
+          "name": "page",
+          "type": "integer"
+        },
+        {
+          "description": "Date window relative to today",
+          "enum": [
+            "today",
+            "tomorrow",
+            "this_weekend",
+            "this_week",
+            "next_week",
+            "this_month",
+            "next_month"
+          ],
+          "in": "query",
+          "name": "date",
+          "type": "string",
+          "x-example": "this_weekend"
+        },
+        {
+          "description": "Start of a custom window, YYYY-MM-DD; needs end_date and cannot be combined with date",
+          "in": "query",
+          "name": "start_date",
+          "type": "string",
+          "x-example": "2026-12-10"
+        },
+        {
+          "description": "End of a custom window, YYYY-MM-DD; needs start_date",
+          "in": "query",
+          "name": "end_date",
+          "type": "string",
+          "x-example": "2026-12-12"
+        },
+        {
+          "description": "Interface locale served under a path prefix",
+          "enum": [
+            "fr_BE",
+            "fr_CA",
+            "fr_CH"
+          ],
+          "in": "query",
+          "name": "locale",
+          "type": "string"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "eventbrite-things-to-do": {
+      "id": "eventbrite-things-to-do",
+      "method": "GET",
+      "path": "/eventbrite/things-to-do",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "location",
+          "in": "query",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Eventbrite location slug; list the valid slugs with eventbrite-locations",
+          "in": "query",
+          "name": "location",
+          "required": true,
+          "type": "string",
+          "x-example": "ny--new-york"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    }
+  }
+}

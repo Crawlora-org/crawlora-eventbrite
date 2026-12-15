@@ -1,0 +1,1459 @@
+{
+  "basePath": "/api/v1",
+  "definitions": {
+    "app.Response": {
+      "description": "The Response struct is used for wrapping the API response with a code, message, and data.",
+      "properties": {
+        "code": {
+          "description": "Code is the HTTP status code or a custom code used to indicate the result of the request\n@example 200",
+          "type": "integer"
+        },
+        "data": {
+          "description": "Data is the response data (can be any object or null)\n@example {\"id\": 1, \"name\": \"John Doe\"}"
+        },
+        "msg": {
+          "description": "Msg is the message that describes the result of the request\n@example \"Request successful\""
+        }
+      },
+      "type": "object"
+    },
+    "eventbrite.AreaCount": {
+      "properties": {
+        "area": {
+          "type": "string"
+        },
+        "locations": {
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "eventbrite.CollectionResponse": {
+      "properties": {
+        "chrome": {
+          "type": "object"
+        },
+        "collection_id": {
+          "type": "string"
+        },
+        "data": {
+          "type": "object"
+        },
+        "name": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "eventbrite.EventResponse": {
+      "properties": {
+        "chrome": {
+          "type": "object"
+        },
+        "data": {
+          "type": "object"
+        },
+        "event_id": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "eventbrite.Location": {
+      "properties": {
+        "area": {
+          "description": "Area is the part of the slug before \"--\" (a state code or a country slug), or the\nwhole slug for a country-level or \"online\" location.",
+          "type": "string"
+        },
+        "browse_url": {
+          "type": "string"
+        },
+        "categories": {
+          "description": "Categories lists the browse categories with a published page for the location\n(/b/{slug}/{category}/); it can be empty for a directory-only location, whose\nbrowse pages still resolve.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "directory_url": {
+          "type": "string"
+        },
+        "in_directory": {
+          "description": "InDirectory is true when the location has an events directory page (/d/{slug}/events/).",
+          "type": "boolean"
+        },
+        "last_modified": {
+          "type": "string"
+        },
+        "place": {
+          "description": "Place is the rest of the slug after \"--\" (city, then neighbourhood), empty for a\nsingle-segment slug.",
+          "type": "string"
+        },
+        "slug": {
+          "description": "Slug is the value for the search route's location parameter (decoded, lower case).",
+          "type": "string"
+        },
+        "slug_encoded": {
+          "description": "SlugEncoded is the slug as it appears in Eventbrite URLs when that differs\n(percent-encoded characters).",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "eventbrite.LocationsResponse": {
+      "properties": {
+        "areas": {
+          "description": "Areas lists every area with its location count (not filtered).",
+          "items": {
+            "$ref": "#/definitions/eventbrite.AreaCount"
+          },
+          "type": "array"
+        },
+        "categories": {
+          "description": "Categories is the search route's category value space.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "has_more": {
+          "type": "boolean"
+        },
+        "locations": {
+          "items": {
+            "$ref": "#/definitions/eventbrite.Location"
+          },
+          "type": "array"
+        },
+        "matched": {
+          "type": "integer"
+        },
+        "page": {
+          "type": "integer"
+        },
+        "page_size": {
+          "type": "integer"
+        },
+        "total": {
+          "description": "Total is every location Eventbrite publishes; Matched is how many pass the filters.",
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "eventbrite.OrganizerEventsResponse": {
+      "properties": {
+        "event_count": {
+          "type": "integer"
+        },
+        "events": {
+          "items": {
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "has_more": {
+          "type": "boolean"
+        },
+        "month": {
+          "type": "integer"
+        },
+        "organizer_id": {
+          "type": "string"
+        },
+        "page": {
+          "type": "integer"
+        },
+        "page_size": {
+          "type": "integer"
+        },
+        "scope": {
+          "type": "string"
+        },
+        "total": {
+          "description": "Total is every event in the scope; HasMore says whether a later page has more.",
+          "type": "integer"
+        },
+        "year": {
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "eventbrite.OrganizerListing": {
+      "properties": {
+        "last_modified": {
+          "type": "string"
+        },
+        "organizer_id": {
+          "description": "OrganizerID is the value for the organizer routes.",
+          "type": "string"
+        },
+        "slug": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "eventbrite.OrganizerResponse": {
+      "properties": {
+        "chrome": {
+          "type": "object"
+        },
+        "data": {
+          "type": "object"
+        },
+        "name": {
+          "type": "string"
+        },
+        "organizer_id": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "eventbrite.OrganizerShard": {
+      "properties": {
+        "last_modified": {
+          "type": "string"
+        },
+        "shard": {
+          "type": "integer"
+        },
+        "sitemap_url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "eventbrite.OrganizersResponse": {
+      "properties": {
+        "has_more": {
+          "type": "boolean"
+        },
+        "matched": {
+          "type": "integer"
+        },
+        "organizers": {
+          "items": {
+            "$ref": "#/definitions/eventbrite.OrganizerListing"
+          },
+          "type": "array"
+        },
+        "page": {
+          "type": "integer"
+        },
+        "page_size": {
+          "type": "integer"
+        },
+        "shard": {
+          "description": "The remaining members describe the selected shard: Shard is set only with shard\n(it is absent when only the shards are listed, and the counts are then 0).",
+          "type": "integer"
+        },
+        "shards": {
+          "description": "Shards is every organizer sitemap shard, always returned.",
+          "items": {
+            "$ref": "#/definitions/eventbrite.OrganizerShard"
+          },
+          "type": "array"
+        },
+        "total": {
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "eventbrite.PointOfInterestListing": {
+      "properties": {
+        "last_modified": {
+          "type": "string"
+        },
+        "location": {
+          "type": "string"
+        },
+        "place_id": {
+          "description": "PlaceID is Eventbrite's case-sensitive id suffix.",
+          "type": "string"
+        },
+        "poi": {
+          "description": "POI is the value for eventbrite_point_of_interest: \"{location}/{slug}--{id}\".",
+          "type": "string"
+        },
+        "slug": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "eventbrite.PointOfInterestResponse": {
+      "properties": {
+        "chrome": {
+          "description": "Chrome holds the page's site-wide blocks.",
+          "type": "object"
+        },
+        "data": {
+          "type": "object"
+        },
+        "name": {
+          "type": "string"
+        },
+        "poi": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "eventbrite.PointsOfInterestResponse": {
+      "properties": {
+        "has_more": {
+          "type": "boolean"
+        },
+        "matched": {
+          "type": "integer"
+        },
+        "page": {
+          "type": "integer"
+        },
+        "page_size": {
+          "type": "integer"
+        },
+        "points_of_interest": {
+          "items": {
+            "$ref": "#/definitions/eventbrite.PointOfInterestListing"
+          },
+          "type": "array"
+        },
+        "total": {
+          "description": "Total is every point of interest the sitemap lists; Matched passes the filters.",
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "eventbrite.SearchResponse": {
+      "properties": {
+        "category_filtered": {
+          "description": "CategoryFiltered is true when the page narrowed the listing to the category's own\nevents (the 21 category pages echo an EventbriteCategory tag) and false for the\nnine destination pages (nightlife, comedy, sports, seasonal, science, tech, charity,\npolitics, religion), which echo a Destination tag but return the location's whole\nevent list: their result sets were identical to each other on two locations\n(measured 2026-12-06).",
+          "type": "boolean"
+        },
+        "chrome": {
+          "type": "object"
+        },
+        "data": {
+          "type": "object"
+        },
+        "event_count": {
+          "type": "integer"
+        },
+        "object_count": {
+          "type": "integer"
+        },
+        "page": {
+          "type": "integer"
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "eventbrite.ThingsToDoResponse": {
+      "properties": {
+        "chrome": {
+          "type": "object"
+        },
+        "data": {
+          "type": "object"
+        },
+        "location": {
+          "type": "string"
+        },
+        "place_name": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "eventbrite.collectionResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/eventbrite.CollectionResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "eventbrite.eventResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/eventbrite.EventResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "eventbrite.locationsResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/eventbrite.LocationsResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "eventbrite.organizerEventsResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/eventbrite.OrganizerEventsResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "eventbrite.organizerResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/eventbrite.OrganizerResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "eventbrite.organizersResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/eventbrite.OrganizersResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "eventbrite.pointOfInterestResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/eventbrite.PointOfInterestResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "eventbrite.pointsOfInterestResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/eventbrite.PointsOfInterestResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "eventbrite.searchResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/eventbrite.SearchResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "eventbrite.thingsToDoResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/eventbrite.ThingsToDoResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    }
+  },
+  "host": "api.crawlora.net",
+  "info": {
+    "contact": {
+      "email": "support@crawlora.net",
+      "name": "API Support",
+      "url": "https://crawlora.net"
+    },
+    "description": "Crawlora is a hosted web-data and SERP API: call documented REST endpoints and get normalized JSON instead of HTML to parse — across search/SERP, maps and local, e-commerce, app stores, social, media and finance. One API key; Crawlora runs the proxy rotation, headless browsers and parsing behind the scenes. Billed pay-on-success: charged only on a successful 2xx response, 1-10 credits per call, with a free tier of 2,000 credits per month and no card. A hosted MCP server (mcp.crawlora.net/mcp) exposes the same catalog as agent tools. Search endpoints accept `q` as a universal alias for whichever search-term parameter they document (`query`, `term`, `keyword`, or Amazon's `k`), so one parameter name works across the whole catalog; an explicitly supplied documented name always wins.",
+    "license": {
+      "name": "Crawlora Terms of Service",
+      "url": "https://crawlora.net/terms"
+    },
+    "termsOfService": "https://crawlora.net/terms",
+    "title": "Crawlora API",
+    "version": "1.2",
+    "x-logo": {
+      "altText": "Crawlora",
+      "backgroundColor": "#FFFFFF",
+      "url": "https://raw.githubusercontent.com/Crawlora-org/crawlora-mcp/main/assets/logo-400x400.png"
+    }
+  },
+  "paths": {
+    "/eventbrite/collection": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns the data an Eventbrite creator collection page, `/cc/{slug}-{id}`, embeds, in `data` (the page's server data; the site-wide blocks are under `chrome`): `collection` (id, name, slug, status, summary, URL, organizer, image), `events_in_collection` with its `upcoming` and `past` events and their pagination, `more_collections_from_this_organizer`, the permission flags and the page's `seo` block. `collection` is the page URL, the `{slug}-{id}` segment or the numeric collection id, which `eventbrite_organizer` returns for each of an organizer's collections. A collection that does not exist returns 404.",
+        "operationId": "eventbrite-collection",
+        "parameters": [
+          {
+            "description": "Collection page URL, {slug}-{id} segment or numeric collection id",
+            "in": "query",
+            "name": "collection",
+            "required": true,
+            "type": "string",
+            "x-example": "4885058"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/eventbrite.collectionResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get an Eventbrite creator collection",
+        "tags": [
+          "eventbrite"
+        ]
+      }
+    },
+    "/eventbrite/event": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns the data an Eventbrite event page embeds, in `data` (the page's `__NEXT_DATA__` page props; the translation bundle and global header are under `chrome`): `context.basicInfo` (name, summary, start and end date with timezone and UTC, organizer with followers and event counts, venue with address and coordinates, currency, free flag, status, series and ticketing flags), `gallery`, `tags`, `performers`, `taxonomies` (category, subcategory, format), `structuredContent` (modules, FAQs, agenda, lineup, parking), `salesStatus`, `goodToKnow` (age restriction, duration, refund policy), `seo.offersSchema` with the low and high price, the canonical URL and the organizer's other events. `event_id` is the numeric id at the end of an event URL (`/e/<slug>-tickets-<id>`) or the `id` that `eventbrite_search` returns. An event that does not exist returns 404.",
+        "operationId": "eventbrite-event",
+        "parameters": [
+          {
+            "description": "Numeric event id",
+            "in": "query",
+            "name": "event_id",
+            "required": true,
+            "type": "string",
+            "x-example": "1999180911924"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/eventbrite.eventResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get an Eventbrite event page",
+        "tags": [
+          "eventbrite"
+        ]
+      }
+    },
+    "/eventbrite/locations": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Lists the location slugs Eventbrite publishes, read from its sitemaps (every events directory page `/d/{slug}/events/` and every category browse page `/b/{slug}/{category}/`), so the `location` of `eventbrite_search` is discoverable. Each location has its `slug` (the value for `location`; `slug_encoded` when the URL form differs), `area` (the part before `--`: a US state or Canadian province code such as `ny` or a country slug such as `united-kingdom`; `united-states`, other country slugs and `online` are their own area), `place` (city, then neighbourhood), `in_directory`, the browse `categories` that have a published page and the browse and directory URLs. The response also carries the `total`, the `matched` count for the filters, every `area` with its location count and the 30 search `categories`. Filter with `q` (slug text), `area` and `category`, and page with `page` and `page_size` (1 to 500, 100 by default); results are sorted by slug. The list is rebuilt from the sitemaps about once a day. Every listed slug resolves on the search route's browse page, including directory-only locations whose `categories` list is empty; the few directory slugs with spaces, punctuation or capitals answer 404 or redirect elsewhere on Eventbrite and are left out.",
+        "operationId": "eventbrite-locations",
+        "parameters": [
+          {
+            "description": "Slug text filter, case-insensitive (spaces match hyphens)",
+            "in": "query",
+            "name": "q",
+            "type": "string",
+            "x-example": "new-york"
+          },
+          {
+            "description": "Area: the part of the slug before --, such as ny, ca, united-kingdom",
+            "in": "query",
+            "name": "area",
+            "type": "string",
+            "x-example": "ny"
+          },
+          {
+            "description": "Only locations with a browse page for this category",
+            "enum": [
+              "business",
+              "science-and-tech",
+              "music",
+              "film-and-media",
+              "arts",
+              "fashion",
+              "health",
+              "sports-and-fitness",
+              "travel-and-outdoor",
+              "food-and-drink",
+              "charity-and-causes",
+              "government",
+              "community",
+              "spirituality",
+              "family-and-education",
+              "holiday",
+              "home-and-lifestyle",
+              "auto-boat-and-air",
+              "hobbies",
+              "school-activities",
+              "other",
+              "nightlife",
+              "comedy",
+              "sports",
+              "seasonal",
+              "science",
+              "tech",
+              "charity",
+              "politics",
+              "religion"
+            ],
+            "in": "query",
+            "name": "category",
+            "type": "string"
+          },
+          {
+            "default": 1,
+            "description": "Page, 1-based",
+            "in": "query",
+            "minimum": 1,
+            "name": "page",
+            "type": "integer"
+          },
+          {
+            "default": 100,
+            "description": "Locations per page",
+            "in": "query",
+            "maximum": 500,
+            "minimum": 1,
+            "name": "page_size",
+            "type": "integer"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/eventbrite.locationsResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List the Eventbrite location slugs the search route accepts",
+        "tags": [
+          "eventbrite"
+        ]
+      }
+    },
+    "/eventbrite/organizer": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns the data an Eventbrite organizer profile page, `/o/{slug}-{id}`, embeds, in `data` (the page's `__NEXT_DATA__` page props; the header and footer shells, translation bundle, locale and stage are under `chrome`): `organizer` (id, name, bio, avatar, locations, verified flag, metrics for followers, hosting years, total events and attendees hosted, social links, profile URL), `upcomingEvents` (the first page, up to 12 event rows with dates, venue, image set and ticketing flags) with `upcomingEventsTotal` and `hasMoreUpcoming`, `featuredEvent`, `collections` (id, title, summary, image, URL) with `collectionsTotal` and `collectionsHasMore`, and the failure flags. `organizer` is the profile URL, the `{slug}-{id}` segment or the numeric organizer id, which every event row carries as `primary_organizer_id` and the sitemap listing `eventbrite_organizers` returns. Page further upcoming events and past events with `eventbrite_organizer_events`. An organizer that does not exist returns 404.",
+        "operationId": "eventbrite-organizer",
+        "parameters": [
+          {
+            "description": "Organizer profile URL, {slug}-{id} segment or numeric organizer id",
+            "in": "query",
+            "name": "organizer",
+            "required": true,
+            "type": "string",
+            "x-example": "6154752783"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/eventbrite.organizerResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get an Eventbrite organizer profile",
+        "tags": [
+          "eventbrite"
+        ]
+      }
+    },
+    "/eventbrite/organizer-events": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns one page of an organizer's `upcoming` or `past` events, the same list the organizer profile page loads as you scroll: `events` (event id, name, URL, start and end date and time, timezone, online and cancelled flags, summary, image set, `primary_venue` with address and coordinates, `primary_organizer_id`, series id, tags and ticketing flags), `total` for the scope and `has_more`. `page_size` is 1 to 50 (12 by default). A page beyond the last returns an empty list. `scope=calendar` with `month` and `year` returns instead the event ids and `startDate` of every event of that month (the profile's calendar view; no paging, no other fields, past and upcoming together). `organizer` is the profile URL, the `{slug}-{id}` segment or the numeric organizer id; an id that no organizer owns returns an empty list with a total of 0. Use `eventbrite_organizer` for the profile itself and `eventbrite_event` for one event.",
+        "operationId": "eventbrite-organizer-events",
+        "parameters": [
+          {
+            "description": "Organizer profile URL, {slug}-{id} segment or numeric organizer id",
+            "in": "query",
+            "name": "organizer",
+            "required": true,
+            "type": "string",
+            "x-example": "13918197129"
+          },
+          {
+            "default": "upcoming",
+            "description": "Which events to list",
+            "enum": [
+              "upcoming",
+              "past",
+              "calendar"
+            ],
+            "in": "query",
+            "name": "scope",
+            "type": "string"
+          },
+          {
+            "description": "Month 1 to 12; required with scope calendar",
+            "in": "query",
+            "maximum": 12,
+            "minimum": 1,
+            "name": "month",
+            "type": "integer",
+            "x-example": 12
+          },
+          {
+            "description": "Year 2000 to 2100; required with scope calendar",
+            "in": "query",
+            "maximum": 2100,
+            "minimum": 2000,
+            "name": "year",
+            "type": "integer",
+            "x-example": 2026
+          },
+          {
+            "default": 1,
+            "description": "Page, 1-based",
+            "in": "query",
+            "maximum": 1000,
+            "minimum": 1,
+            "name": "page",
+            "type": "integer"
+          },
+          {
+            "default": 12,
+            "description": "Events per page",
+            "in": "query",
+            "maximum": 50,
+            "minimum": 1,
+            "name": "page_size",
+            "type": "integer"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/eventbrite.organizerEventsResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Page an Eventbrite organizer's upcoming or past events",
+        "tags": [
+          "eventbrite"
+        ]
+      }
+    },
+    "/eventbrite/organizers": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Lists the organizer profiles Eventbrite publishes in its sitemap. Without `shard` it returns the `shards` (shard number, sitemap URL, last modified); with `shard` it also returns that shard's organizers, `total`, `matched`, `page`, `page_size` and `has_more`, each organizer with `organizer_id` (the value for `eventbrite_organizer` and `eventbrite_organizer_events`), `slug`, profile `url` and `last_modified`. Filter a shard with `q` (slug text, case-insensitive) and page with `page` and `page_size` (1 to 500, 100 by default); organizers keep the sitemap's order. A shard holds up to 50,000 organizers and is rebuilt about once a day. The sitemap lists only organizers Eventbrite indexes, not every organizer id.",
+        "operationId": "eventbrite-organizers",
+        "parameters": [
+          {
+            "description": "Shard number to list; omit to list the shards",
+            "in": "query",
+            "maximum": 999,
+            "minimum": 0,
+            "name": "shard",
+            "type": "integer",
+            "x-example": 1
+          },
+          {
+            "description": "Slug text filter, case-insensitive; only with shard",
+            "in": "query",
+            "name": "q",
+            "type": "string",
+            "x-example": "coffee"
+          },
+          {
+            "default": 1,
+            "description": "Page, 1-based; only with shard",
+            "in": "query",
+            "minimum": 1,
+            "name": "page",
+            "type": "integer"
+          },
+          {
+            "default": 100,
+            "description": "Organizers per page; only with shard",
+            "in": "query",
+            "maximum": 500,
+            "minimum": 1,
+            "name": "page_size",
+            "type": "integer"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/eventbrite.organizersResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List Eventbrite organizer profiles from the sitemap",
+        "tags": [
+          "eventbrite"
+        ]
+      }
+    },
+    "/eventbrite/point-of-interest": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns the data an Eventbrite point of interest page, `/poi/{location}/{slug}--{id}/`, embeds, in `data` (the page's server data; the site-wide blocks and feature-gate options are under `chrome`): `pointOfInterest` (name, Google place id, types, coordinates, address, hours, photos), `geo` and `city`, `breadcrumbs`, `jsonld`, `nearbyPointsOfInterest` (each with a `linkUrl`), the `nearbyEvents`, `nearbyNightlifeEvents` and `freeEvents` lists, `trendingSearchesResult`, `topOrganizers` and `editorialCollections`. `poi` is the page URL or its `{location}/{slug}--{id}` path as `eventbrite_points_of_interest` and the things-to-do page list them; the trailing id is case-sensitive. A place that does not exist returns 404.",
+        "operationId": "eventbrite-point-of-interest",
+        "parameters": [
+          {
+            "description": "Point of interest page URL or {location}/{slug}--{id} path",
+            "in": "query",
+            "name": "poi",
+            "required": true,
+            "type": "string",
+            "x-example": "united-kingdom--derbyshire/peak-district-national-park--wabZA"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/eventbrite.pointOfInterestResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get an Eventbrite point of interest page",
+        "tags": [
+          "eventbrite"
+        ]
+      }
+    },
+    "/eventbrite/points-of-interest": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Lists the point of interest pages Eventbrite publishes in its sitemap (`/poi/{location}/{slug}--{id}/`, about 23,000 places), so the `poi` of `eventbrite_point_of_interest` is discoverable. Each entry has `poi` (the value for `eventbrite_point_of_interest`), `location`, `slug`, `place_id`, the page `url` and `last_modified`; the response carries `total`, `matched`, `page`, `page_size` and `has_more`. Filter with `q` (slug text, case-insensitive) and `location` (exact slug) and page with `page` and `page_size` (1 to 500, 100 by default); entries keep the sitemap's order. The list is rebuilt from the sitemap about once a day.",
+        "operationId": "eventbrite-points-of-interest",
+        "parameters": [
+          {
+            "description": "Slug text filter, case-insensitive (spaces match hyphens)",
+            "in": "query",
+            "name": "q",
+            "type": "string",
+            "x-example": "national-park"
+          },
+          {
+            "description": "Exact location slug",
+            "in": "query",
+            "name": "location",
+            "type": "string",
+            "x-example": "united-kingdom--derbyshire"
+          },
+          {
+            "default": 1,
+            "description": "Page, 1-based",
+            "in": "query",
+            "minimum": 1,
+            "name": "page",
+            "type": "integer"
+          },
+          {
+            "default": 100,
+            "description": "Places per page",
+            "in": "query",
+            "maximum": 500,
+            "minimum": 1,
+            "name": "page_size",
+            "type": "integer"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/eventbrite.pointsOfInterestResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List Eventbrite point of interest pages from the sitemap",
+        "tags": [
+          "eventbrite"
+        ]
+      }
+    },
+    "/eventbrite/search": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns one page (8 events) of Eventbrite's category browse for a location, `/b/{location}/{category}/`, in `data` (the page's embedded server data, with its site-wide blocks under `chrome`): `event_data.category_search.events.results` (event id, name, summary, start and end date and time, timezone, URL, tickets URL, venue and organizer ids, series id, tags with categories, subcategories, formats and organizer tags, image set, location hierarchy, urgency signals) with `pagination` (object count and continuation), the `aggs` facets (tags, organizer tags and date buckets with counts), `event_search` echoing the applied filter, `suggested_categories`, the `jsonld` list, the location data and the page metadata. `location` is Eventbrite's slug (`ny--new-york`, `united-states`, `online`, `canada--abbotsford`; list every valid slug with `eventbrite_locations`) and `category` one of the 30 browse categories: the 21 category pages narrow the listing to their events (`category_filtered` true) while the nine destination pages (nightlife, comedy, sports, seasonal, science, tech, charity, politics, religion) return the location's whole event list (`category_filtered` false). `date` (today, tomorrow, this_weekend, this_week, next_week, this_month, next_month) or a `start_date` and `end_date` window narrows any category to events starting in that window, and `locale` (fr_BE, fr_CA, fr_CH) relocalises the labels and currency. Eventbrite's keyword search pages are refused from the production egress on most requests and are not served; the price, format, subcategory, online and language filters are not applied by the browse page and are not offered. Use `eventbrite_event` with an event id for one event's page.",
+        "operationId": "eventbrite-search",
+        "parameters": [
+          {
+            "description": "Eventbrite location slug; list the valid slugs with eventbrite-locations",
+            "in": "query",
+            "name": "location",
+            "required": true,
+            "type": "string",
+            "x-example": "ny--new-york"
+          },
+          {
+            "description": "Browse category",
+            "enum": [
+              "business",
+              "science-and-tech",
+              "music",
+              "film-and-media",
+              "arts",
+              "fashion",
+              "health",
+              "sports-and-fitness",
+              "travel-and-outdoor",
+              "food-and-drink",
+              "charity-and-causes",
+              "government",
+              "community",
+              "spirituality",
+              "family-and-education",
+              "holiday",
+              "home-and-lifestyle",
+              "auto-boat-and-air",
+              "hobbies",
+              "school-activities",
+              "other",
+              "nightlife",
+              "comedy",
+              "sports",
+              "seasonal",
+              "science",
+              "tech",
+              "charity",
+              "politics",
+              "religion"
+            ],
+            "in": "query",
+            "name": "category",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "default": 1,
+            "description": "Page, 1-based",
+            "in": "query",
+            "maximum": 50,
+            "minimum": 1,
+            "name": "page",
+            "type": "integer"
+          },
+          {
+            "description": "Date window relative to today",
+            "enum": [
+              "today",
+              "tomorrow",
+              "this_weekend",
+              "this_week",
+              "next_week",
+              "this_month",
+              "next_month"
+            ],
+            "in": "query",
+            "name": "date",
+            "type": "string",
+            "x-example": "this_weekend"
+          },
+          {
+            "description": "Start of a custom window, YYYY-MM-DD; needs end_date and cannot be combined with date",
+            "in": "query",
+            "name": "start_date",
+            "type": "string",
+            "x-example": "2026-12-10"
+          },
+          {
+            "description": "End of a custom window, YYYY-MM-DD; needs start_date",
+            "in": "query",
+            "name": "end_date",
+            "type": "string",
+            "x-example": "2026-12-12"
+          },
+          {
+            "description": "Interface locale served under a path prefix",
+            "enum": [
+              "fr_BE",
+              "fr_CA",
+              "fr_CH"
+            ],
+            "in": "query",
+            "name": "locale",
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/eventbrite.searchResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Browse Eventbrite events by category in a location",
+        "tags": [
+          "eventbrite"
+        ]
+      }
+    },
+    "/eventbrite/things-to-do": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns the data an Eventbrite things-to-do page, `/ttd/{location}/`, embeds, in `data` (the page's server data; the site-wide blocks are under `chrome`): `placeName`, `breadcrumbs`, `jsonld`, `topEventsData` (the top events with `num_online_events` and `num_physical_events`), the browse `categories` with their directory URLs, `editorial_collections`, `topOrganizers`, `trendingSearchesResult`, `nearbyCitiesResult`, the `nearbyEvents`, `nearbyFreeEvents` and `nearbyNightlifeEvents` lists and the `point_of_interest_shelf` whose `linkUrl` values are point of interest pages for `eventbrite_point_of_interest`. `location` is Eventbrite's slug (`ny--new-york`, `united-states`, `online`; list them with `eventbrite_locations`). A location that does not exist returns 404.",
+        "operationId": "eventbrite-things-to-do",
+        "parameters": [
+          {
+            "description": "Eventbrite location slug; list the valid slugs with eventbrite-locations",
+            "in": "query",
+            "name": "location",
+            "required": true,
+            "type": "string",
+            "x-example": "ny--new-york"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/eventbrite.thingsToDoResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get the Eventbrite things-to-do page for a location",
+        "tags": [
+          "eventbrite"
+        ]
+      }
+    }
+  },
+  "schemes": [
+    "https"
+  ],
+  "securityDefinitions": {
+    "ApiKeyAuth": {
+      "in": "header",
+      "name": "x-api-key",
+      "type": "apiKey"
+    }
+  },
+  "swagger": "2.0",
+  "tags": [
+    {
+      "name": "eventbrite"
+    }
+  ]
+}

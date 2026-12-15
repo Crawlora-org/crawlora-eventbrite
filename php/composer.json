@@ -1,0 +1,45 @@
+{
+  "name": "crawlora/eventbrite",
+  "description": "PHP client for Crawlora's hosted Eventbrite API. Access event search, collections, organizers, locations, and local things to do.",
+  "keywords": [
+    "crawlora",
+    "api-client",
+    "sdk",
+    "web-scraping",
+    "scraping-api",
+    "eventbrite",
+    "eventbrite-api",
+    "eventbrite-scraper",
+    "eventbrite-data",
+    "eventbrite-event-search",
+    "eventbrite-collections",
+    "eventbrite-organizers",
+    "eventbrite-locations",
+    "eventbrite-local-things-do"
+  ],
+  "type": "library",
+  "license": "MIT",
+  "require": {
+    "php": ">=8.1",
+    "ext-curl": "*",
+    "ext-json": "*"
+  },
+  "autoload": {
+    "psr-4": {
+      "Crawlora\\Eventbrite\\": "src/Crawlora/Eventbrite/"
+    }
+  },
+  "autoload-dev": {
+    "psr-4": {
+      "Crawlora\\Eventbrite\\Tests\\": "tests/"
+    }
+  },
+  "scripts": {
+    "test": "php tests/client_test.php"
+  },
+  "homepage": "https://crawlora.net/?utm_source=packagist&utm_medium=referral&utm_campaign=platform-clients&utm_content=eventbrite-php-homepage",
+  "support": {
+    "source": "https://github.com/Crawlora-org/crawlora-eventbrite",
+    "docs": "https://github.com/Crawlora-org/crawlora-eventbrite/blob/main/php/README.md"
+  }
+}

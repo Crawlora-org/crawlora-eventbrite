@@ -1,0 +1,18 @@
+# Crawlora Eventbrite Rust SDK Operations
+
+Generated from `openapi/public.json`. Deprecated, admin, and internal operations are excluded from this SDK contract.
+
+Total operations: `10`
+
+| Group | SDK method | Operation ID | HTTP | Params | Auth | Response | Notes |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| eventbrite | `eventbrite.collection` | `eventbrite-collection` | `GET /eventbrite/collection` | `collection` (query String required) | `ApiKeyAuth` | `EventbriteCollectionResponse` |  |
+| eventbrite | `eventbrite.event` | `eventbrite-event` | `GET /eventbrite/event` | `event_id` (query String required) | `ApiKeyAuth` | `EventbriteEventResponse` |  |
+| eventbrite | `eventbrite.locations` | `eventbrite-locations` | `GET /eventbrite/locations` | `q` (query String)<br>`area` (query String)<br>`category` (query String enum{business, science-and-tech, music, film-and-media, arts, fashion, health, sports-and-fitness, travel-and-outdoor, food-and-drink, charity-and-causes, government, community, spirituality, family-and-education, holiday, home-and-lifestyle, auto-boat-and-air, hobbies, school-activities, other, nightlife, comedy, sports, seasonal, science, tech, charity, politics, religion})<br>`page` (query i64)<br>`page_size` (query i64) | `ApiKeyAuth` | `EventbriteLocationsResponse` |  |
+| eventbrite | `eventbrite.organizer` | `eventbrite-organizer` | `GET /eventbrite/organizer` | `organizer` (query String required) | `ApiKeyAuth` | `EventbriteOrganizerResponse` |  |
+| eventbrite | `eventbrite.organizer_events` | `eventbrite-organizer-events` | `GET /eventbrite/organizer-events` | `organizer` (query String required)<br>`scope` (query String enum{upcoming, past, calendar})<br>`month` (query i64)<br>`year` (query i64)<br>`page` (query i64)<br>`page_size` (query i64) | `ApiKeyAuth` | `EventbriteOrganizerEventsResponse` |  |
+| eventbrite | `eventbrite.organizers` | `eventbrite-organizers` | `GET /eventbrite/organizers` | `shard` (query i64)<br>`q` (query String)<br>`page` (query i64)<br>`page_size` (query i64) | `ApiKeyAuth` | `EventbriteOrganizersResponse` |  |
+| eventbrite | `eventbrite.point_of_interest` | `eventbrite-point-of-interest` | `GET /eventbrite/point-of-interest` | `poi` (query String required) | `ApiKeyAuth` | `EventbritePointOfInterestResponse` |  |
+| eventbrite | `eventbrite.points_of_interest` | `eventbrite-points-of-interest` | `GET /eventbrite/points-of-interest` | `q` (query String)<br>`location` (query String)<br>`page` (query i64)<br>`page_size` (query i64) | `ApiKeyAuth` | `EventbritePointsOfInterestResponse` |  |
+| eventbrite | `eventbrite.search` | `eventbrite-search` | `GET /eventbrite/search` | `location` (query String required)<br>`category` (query String enum{business, science-and-tech, music, film-and-media, arts, fashion, health, sports-and-fitness, travel-and-outdoor, food-and-drink, charity-and-causes, government, community, spirituality, family-and-education, holiday, home-and-lifestyle, auto-boat-and-air, hobbies, school-activities, other, nightlife, comedy, sports, seasonal, science, tech, charity, politics, religion} required)<br>`page` (query i64)<br>`date` (query String enum{today, tomorrow, this_weekend, this_week, next_week, this_month, next_month})<br>`start_date` (query String)<br>`end_date` (query String)<br>`locale` (query String enum{fr_BE, fr_CA, fr_CH}) | `ApiKeyAuth` | `EventbriteSearchResponse` |  |
+| eventbrite | `eventbrite.things_to_do` | `eventbrite-things-to-do` | `GET /eventbrite/things-to-do` | `location` (query String required) | `ApiKeyAuth` | `EventbriteThingsToDoResponse` |  |
